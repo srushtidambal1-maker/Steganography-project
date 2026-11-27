@@ -11,7 +11,7 @@ A command-line **LSB (Least Significant Bit) Image Steganography** tool written 
 ## Technical Implementation
 - **Bitwise Manipulation:** Uses bit masking (`& 0xFE`, `& 0x01`) and bit shifting (`<<`, `>>`) to encode 1 byte of secret data across 8 bytes of image pixel data.
 - **Binary File I/O:** Uses `fread`, `fwrite`, `fseek`, and `ftell` in binary mode (`"rb"`, `"wb"`) to handle raw pixel buffers and header offsets accurately.
-- **Modular Structure:** Separates encoding logic (`encode.c`, `encode.h`), decoding logic (`decode.c`, `decode.h`), shared types/constants (`types.h`, `common.h`), and CLI parsing (`test_encode.c` / `main.c`).
+- **Modular Structure:** Separates encoding logic (`encode.c`, `encode.h`), decoding logic (`decode.c`, `decode.h`), shared types/constants (`types.h`, `common.h`), and CLI parsing (main.c).
 
 ## Build & Run
 Compile using `gcc` on Linux/WSL:
@@ -23,4 +23,4 @@ gcc *.c -o stego
 ./stego -e beautiful.bmp secret.txt stego.bmp
 
 # Decode the hidden secret file from the stego BMP image
-./stego -d stego.bmp decoded_secret
+./stego -d stego.bmp output.txt
